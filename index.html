@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guarda Armada Ouroboros — Esgrima Histórica (HEMA) em Belém</title>
+  <meta name="description" content="Escola de Artes Marciais Europeias Históricas (HEMA) em Belém, PA. Estudo de espada longa baseado nos tratados de Joachim Meyer. Agende sua aula experimental gratuita!" />
+  
+  <!-- Open Graph (Compartilhamento WhatsApp/Instagram) -->
+  <meta property="og:title" content="Guarda Armada Ouroboros — Esgrima Histórica em Belém" />
+  <meta property="og:description" content="Estudo acadêmico, disciplina marcial e a reconstrução viva dos tratados renascentistas de combate. Primeira aula experimental gratuita." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --fundo: #1a1712;
+      --fundo-escuro: #12100c;
+      --superficie: #221e17;
+      --superficie-hover: #2a251c;
+      --papel: #f2e8d5;
+      --destaque: #b8860b;
+      --destaque-claro: #d4a017;
+      --destaque-suave: rgba(184, 134, 11, 0.14);
+      --texto: #d8cdb8;
+      --texto-suave: #a89d88;
+      --borda: #3a3326;
+      --borda-destaque: rgba(184, 134, 11, 0.45);
+      --sucesso: #4d9a6a;
+      --erro: #c95d5d;
+
+      --font-titulo: 'Cinzel', Georgia, serif;
+      --font-serifa: 'EB Garamond', Georgia, serif;
+      --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius: 8px;
+      --transition: all 0.25s ease;
+      --max-width: 1120px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--fundo);
+      background-image: radial-gradient(circle at 50% 0%, rgba(184, 134, 11, 0.08) 0%, transparent 55%);
+      color: var(--texto);
+      font-family: var(--font-ui);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Tipografia */
+    h1, h2, h3, h4 {
+      font-family: var(--font-titulo);
+      color: var(--papel);
+      letter-spacing: 0.06em;
+      line-height: 1.25;
+    }
+
+    p.lead-serif {
+      font-family: var(--font-serifa);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--texto);
+    }
+
+    a {
+      color: var(--destaque-claro);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navbar Sticky */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(26, 23, 18, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--papel);
+      font-family: var(--font-titulo);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+    }
+
+    .brand svg {
+      color: var(--destaque-claro);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--texto);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links a:hover {
+      color: var(--destaque-claro);
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.15rem;
+      border: 1px solid var(--destaque);
+      border-radius: 4px;
+      color: var(--papel) !important;
+      background: var(--destaque-suave);
+    }
+
+    .nav-cta:hover {
+      background: var(--destaque);
+      color: var(--fundo-escuro) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--borda);
+      color: var(--papel);
+      padding: 0.45rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.75rem;
+      border-radius: 4px;
+      font-family: var(--font-ui);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--destaque-claro), var(--destaque));
+      color: var(--fundo-escuro);
+      box-shadow: 0 4px 18px rgba(184, 134, 11, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(212, 160, 23, 0.35);
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--papel);
+      border-color: var(--borda-destaque);
+    }
+
+    .btn-secondary:hover {
+      background: var(--destaque-suave);
+      border-color: var(--destaque-claro);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      text-align: center;
+      border-bottom: 3px double var(--borda-destaque);
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--borda-destaque);
+      background: var(--destaque-suave);
+      color: var(--destaque-claro);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serifa);
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-style: italic;
+      color: var(--texto);
+      max-width: 720px;
+      margin: 0 auto 2.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      max-width: 820px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid var(--borda);
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-family: var(--font-titulo);
+      color: var(--destaque-claro);
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-stat span {
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+    }
+
+    /* Seções Gerais */
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-alt {
+      background: var(--fundo-escuro);
+      border-top: 1px solid var(--borda);
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--destaque-claro);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .divider {
+      width: 64px;
+      height: 2px;
+      background: var(--destaque);
+      margin: 0 auto 1rem;
+    }
+
+    /* Sobre */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      margin-bottom: 1.1rem;
+      color: var(--texto);
+      font-size: 1.02rem;
+    }
+
+    .about-quote {
+      background: var(--superficie);
+      border-left: 3px solid var(--destaque);
+      border-top: 1px solid var(--borda);
+      border-right: 1px solid var(--borda);
+      border-bottom: 1px solid var(--borda);
+      padding: 2rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .about-quote blockquote {
+      font-family: var(--font-serifa);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--papel);
+      margin-bottom: 0.85rem;
+    }
+
+    .about-quote cite {
+      font-size: 0.85rem;
+      color: var(--destaque-claro);
+      font-style: normal;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Cards de Currículo */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--destaque), transparent);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      border-color: var(--borda-destaque);
+      background: var(--superficie-hover);
+      transform: translateY(-4px);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      background: var(--destaque-suave);
+      border: 1px solid var(--borda-destaque);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--destaque-claro);
+      margin-bottom: 1.25rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.65rem;
+      color: var(--papel);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--texto-suave);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1.1rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      background: rgba(242, 232, 213, 0.06);
+      border: 1px solid var(--borda);
+      color: var(--texto);
+    }
+
+    /* Horários e Local */
+    .schedule-wrapper {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+    }
+
+    th, td {
+      padding: 1.1rem 1.4rem;
+      text-align: left;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    th {
+      font-family: var(--font-titulo);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--destaque-claro);
+      background: rgba(18, 16, 12, 0.5);
+    }
+
+    td {
+      font-size: 0.95rem;
+      color: var(--texto);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .schedule-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.4rem;
+      background: var(--destaque-suave);
+      border-top: 1px solid var(--borda-destaque);
+    }
+
+    .schedule-note p {
+      font-size: 0.92rem;
+      color: var(--papel);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* Planos */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .plan-card.featured {
+      border-color: var(--destaque);
+      box-shadow: 0 0 30px rgba(184, 134, 11, 0.12);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -12px;
+      right: 1.25rem;
+      background: var(--destaque);
+      color: var(--fundo-escuro);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .plan-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .plan-freq {
+      font-size: 0.88rem;
+      color: var(--destaque-claro);
+      margin-bottom: 1.25rem;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 1.75rem;
+      flex-grow: 1;
+    }
+
+    .plan-features li {
+      font-size: 0.92rem;
+      color: var(--texto);
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(58, 51, 38, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .plan-features li::before {
+      content: '✦';
+      color: var(--destaque-claro);
+      font-size: 0.75rem;
+    }
+
+    /* Contato e Formulário */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .contact-info-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-info-card > p {
+      font-size: 0.95rem;
+      color: var(--texto-suave);
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.9rem 1rem;
+      background: rgba(18, 16, 12, 0.55);
+      border: 1px solid var(--borda);
+      border-radius: 6px;
+      color: var(--papel);
+      transition: var(--transition);
+    }
+
+    .contact-item:hover {
+      border-color: var(--destaque);
+      transform: translateX(4px);
+    }
+
+    .contact-item svg {
+      color: var(--destaque-claro);
+      flex-shrink: 0;
+    }
+
+    .contact-item div span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--texto-suave);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .contact-item div strong {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Formulário */
+    .form-card {
+      background: var(--superficie);
+      border: 1px solid var(--borda-destaque);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--papel);
+      margin-bottom: 0.4rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      background: var(--fundo-escuro);
+      border: 1px solid var(--borda);
+      border-radius: 4px;
+      color: var(--papel);
+      font-family: var(--font-ui);
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--destaque-claro);
+      box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.18);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 95px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      margin-top: 0.2rem;
+      accent-color: var(--destaque);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .checkbox-group label {
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+      font-weight: 400;
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+
+    .form-submit {
+      width: 100%;
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .form-status.success {
+      display: block;
+      background: rgba(77, 154, 106, 0.15);
+      border: 1px solid var(--sucesso);
+      color: #a8e6be;
+    }
+
+    .form-status.error {
+      display: block;
+      background: rgba(201, 93, 93, 0.15);
+      border: 1px solid var(--erro);
+      color: #f4b2b2;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-top: 3px double var(--borda-destaque);
+      background: var(--fundo-escuro);
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+    }
+
+    footer strong {
+      color: var(--papel);
+      font-family: var(--font-titulo);
+      letter-spacing: 0.06em;
+    }
+
+    /* Responsivo */
+    @media (max-width: 860px) {
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--fundo-escuro);
+        flex-direction: column;
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--borda);
+        gap: 1rem;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero {
+        padding: 3.75rem 0 3.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" aria-label="Navegação principal">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand">
+        <!-- Ícone SVG Espadas Cruzadas / Ouroboros minimalista -->
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke-dasharray="4 2"></circle>
+          <path d="M7.5 16.5L16.5 7.5"></path>
+          <path d="M16.5 16.5L7.5 7.5"></path>
+          <path d="M9.5 14.5L7 12"></path>
+          <path d="M14.5 14.5L17 12"></path>
+        </svg>
+        <span>Guarda Armada Ouroboros</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#curriculo">Currículo</a></li>
+        <li><a href="#treinos">Treinos</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#contato" class="nav-cta">Aula Experimental</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-badge">HEMA • Belém, Pará</div>
+      <h1>Guarda Armada Ouroboros</h1>
+      <p class="hero-subtitle">
+        “Estudo acadêmico, disciplina marcial e a reconstrução viva dos tratados renascentistas de combate.”
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contato" class="btn btn-primary">
+          Agendar Aula Experimental Gratuita
+        </a>
+        <a href="#curriculo" class="btn btn-secondary">
+          Conhecer o Currículo
+        </a>
+      </div>
+
+      <div class="hero-highlights">
+        <div class="hero-stat">
+          <strong>Espada Longa</strong>
+          <span>Tradição de Joachim Meyer (Séc. XVI)</span>
+        </div>
+        <div class="hero-stat">
+          <strong>Domingos às 9h</strong>
+          <span>E dias de semana a partir das 20h</span>
+        </div>
+        <div class="hero-stat">
+          <strong>Belém • PA</strong>
+          <span>Praça do CAN ou Praça da República</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sobre -->
+  <section id="sobre">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">A Tradição</span>
+        <h2>Sobre a Escola</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            A <strong>Guarda Armada Ouroboros</strong> dedica-se ao estudo, à prática e à preservação das 
+            <strong>Artes Marciais Europeias Históricas (HEMA)</strong> em Belém, Pará.
+          </p>
+          <p>
+            Nossa metodologia é fundamentada nos tratados alemães do século XVI — com foco especial na obra de 
+            <strong>Joachim Meyer</strong>. Unimos a leitura técnica de manuscritos históricos ao condicionamento físico, 
+            biomecânica de movimento e prática controlada de combate (<em>sparring</em>) com equipamentos de proteção adequados.
+          </p>
+          <p>
+            Seja você um completo iniciante ou alguém com bagagem em artes marciais, nossos treinos são estruturados 
+            para desenvolver postura, percepção espacial, tomada de decisão e companheirismo.
+          </p>
+        </div>
+
+        <div class="about-quote">
+          <blockquote>
+            “A arte da esgrima não reside apenas na força do braço, mas no entendimento do tempo, da medida e do controle sobre si mesmo.”
+          </blockquote>
+          <cite>Tradição Alemã • Escola de Joachim Meyer</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Currículo -->
+  <section id="curriculo" class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Metodologia</span>
+        <h2>Currículo &amp; Disciplinas</h2>
+        <div class="divider"></div>
+        <p style="color: var(--texto-suave);">
+          A Espada Longa (<em>Longsword</em>) é o pilar central da nossa escola, estruturada em módulos progressivos.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M14.5 17.5L3 6V3h3l11.5 11.5"></path>
+              <path d="M13 19l6-6"></path>
+              <path d="M16 16l4 4"></path>
+            </svg>
+          </div>
+          <h3>Fundamentos &amp; Cortes Básicos</h3>
+          <p>
+            Construção da base corporal, trabalho de pés (<em>footwork</em>), alinhamento de lâmina e os cortes fundamentais da escola alemã.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Oberhau</span>
+            <span class="tag">Mittelhau</span>
+            <span class="tag">Unterhau</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <h3>Cortes Mestres (Meisterhau)</h3>
+          <p>
+            Técnicas táticas e transições de guarda baseadas nos tratados de Joachim Meyer para controlar o centro e neutralizar ataques.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Zwerchhau</span>
+            <span class="tag">Zornhau</span>
+            <span class="tag">Krumphau</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3>Sparring &amp; Combate Seguro</h3>
+          <p>
+            Aplicação prática das técnicas estudadas em exercícios de pressão progressiva e combate livre com equipamentos de proteção.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Timing</span>
+            <span class="tag">Distância</span>
+            <span class="tag">Controle</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </div>
+          <h3>Estudos Complementares</h3>
+          <p>
+            Oficinas e seminários ocasionais explorando tratados e armas históricas tradicionais além da espada longa.
+          </p>
+          <div class="card-tags">
+            <span class="tag">História</span>
+            <span class="tag">Tratados</span>
+            <span class="tag">Oficinas</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Treinos -->
+  <section id="treinos">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Agenda Semanal</span>
+        <h2>Horários &amp; Localização</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="schedule-wrapper">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Dia</th>
+                <th>Horário</th>
+                <th>Local</th>
+                <th>Foco</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Domingo</strong></td>
+                <td>09h00</td>
+                <td>Praça do CAN ou Praça da República*</td>
+                <td>Treino Principal • Espada Longa &amp; Sparring</td>
+              </tr>
+              <tr>
+                <td><strong>Dias de Semana</strong></td>
+                <td>A partir das 20h00 (sob consulta)</td>
+                <td>Definido conforme disponibilidade dos alunos</td>
+                <td>Fundamentos, revisões e drills em dupla</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="schedule-note">
+          <p>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--destaque-claro); flex-shrink: 0;">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span><strong>*Local confirmado no grupo da escola.</strong> Primeira aula experimental gratuita — venha com roupa esportiva confortável e garrafa de água.</span>
+          </p>
+          <a href="#contato" class="btn btn-secondary" style="padding: 0.55rem 1.1rem; font-size: 0.85rem;">
+            Confirmar Presença
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planos -->
+  <section id="planos" class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Ingresso</span>
+        <h2>Modalidades de Treino</h2>
+        <div class="divider"></div>
+        <p style="color: var(--texto-suave);">
+          Você <strong>não precisa comprar equipamento próprio</strong> para fazer a aula experimental.
+        </p>
+      </div>
+
+      <div class="plans-grid">
+        <div class="plan-card">
+          <h3>Aula Experimental</h3>
+          <div class="plan-freq">Gratuita • Primeiro contato</div>
+          <ul class="plan-features">
+            <li>Participação em 1 treino completo</li>
+            <li>Empréstimo de simulador para a aula</li>
+            <li>Apresentação à metodologia de Meyer</li>
+            <li>Sem compromisso de matrícula</li>
+          </ul>
+          <a href="#contato" class="btn btn-secondary" style="width: 100%;">Agendar Grátis</a>
+        </div>
+
+        <div class="plan-card featured">
+          <span class="plan-badge">Mais Procurado</span>
+          <h3>Plano Regular</h3>
+          <div class="plan-freq">Acesso aos treinos semanais</div>
+          <ul class="plan-features">
+            <li>Treinos de domingo às 9h</li>
+            <li>Acesso ao grupo oficial da escola</li>
+            <li>Material de apoio e estudos de tratados</li>
+            <li>Acompanhamento de evolução técnica</li>
+          </ul>
+          <a href="#contato" class="btn btn-primary" style="width: 100%;">Consultar Valores</a>
+        </div>
+
+        <div class="plan-card">
+          <h3>Plano Veterano</h3>
+          <div class="plan-freq">Domingos + noites durante a semana</div>
+          <ul class="plan-features">
+            <li>Todos os benefícios do Plano Regular</li>
+            <li>Sessões noturnas a partir das 20h</li>
+            <li>Preparação para sparring e eventos</li>
+            <li>Acompanhamento individualizado</li>
+          </ul>
+          <a href="#contato" class="btn btn-secondary" style="width: 100%;">Consultar Valores</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato e Formulário -->
+  <section id="contato">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Inscrições Abertas</span>
+        <h2>Contato &amp; Aula Experimental</h2>
+        <div class="divider"></div>
+        <p style="color: var(--texto-suave);">
+          Preencha o formulário abaixo. Assim que enviar, nossa equipe receberá sua inscrição imediatamente para confirmar o local do próximo treino.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Canais Diretos -->
+        <div class="contact-info-card">
+          <h3>Canais Diretos</h3>
+          <p>
+            Prefere falar diretamente com a escola? Acompanhe os avisos semanais de local (Praça do CAN ou Praça da República) no nosso Instagram ou envie um e-mail.
+          </p>
+
+          <div class="contact-links">
+            <a href="https://instagram.com/guardaouroborosbelem" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <div>
+                <span>Instagram</span>
+                <strong>@guardaouroborosbelem</strong>
+              </div>
+            </a>
+
+            <a href="mailto:guardaouroboros@gmail.com" class="contact-item">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <div>
+                <span>E-mail</span>
+                <strong>guardaouroboros@gmail.com</strong>
+              </div>
+            </a>
+
+            <!-- EDITAR AQUI: Adicione seu link do WhatsApp quando desejar -->
+            <div class="contact-item" style="cursor: default;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <div>
+                <span>Localização (Belém - PA)</span>
+                <strong>Praça do CAN ou Praça da República</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulário integrado ao FormSubmit -->
+        <div class="form-card">
+          <form id="inscricaoForm" action="https://formsubmit.co/ajax/guardaouroboros@gmail.com" method="POST">
+            <!-- Configurações automáticas do FormSubmit -->
+            <input type="hidden" name="_subject" value="Nova Inscrição - Guarda Armada Ouroboros" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+            <div class="form-group">
+              <label for="nome">Nome completo *</label>
+              <input type="text" id="nome" name="Nome" placeholder="Ex: João Silva" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">E-mail *</label>
+                <input type="email" id="email" name="Email" placeholder="seuemail@exemplo.com" required />
+              </div>
+              <div class="form-group">
+                <label for="whatsapp">WhatsApp *</label>
+                <input type="tel" id="whatsapp" name="WhatsApp" placeholder="(91) 99999-9999" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="experiencia">Experiência marcial</label>
+                <select id="experiencia" name="Experiencia">
+                  <option value="Nunca pratiquei">Nunca pratiquei</option>
+                  <option value="Iniciante em artes marciais">Iniciante em artes marciais</option>
+                  <option value="Já pratiquei esgrima ou HEMA">Já pratiquei esgrima ou HEMA</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="interesse">Interesse principal</label>
+                <select id="interesse" name="Interesse">
+                  <option value="Aula experimental gratuita (Domingo 9h)">Aula experimental (Domingo 9h)</option>
+                  <option value="Treinos durante a semana (Noite 20h+)">Treinos à noite (20h+)</option>
+                  <option value="Planos e valores">Planos e valores</option>
+                  <option value="Dúvidas gerais">Dúvidas gerais</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="mensagem">Mensagem ou dúvida (opcional)</label>
+              <textarea id="mensagem" name="Mensagem" placeholder="Conte um pouco sobre seu interesse ou disponibilidade..."></textarea>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="aceite" required />
+              <label for="aceite">
+                Concordo em receber retorno da Guarda Armada Ouroboros por WhatsApp ou e-mail sobre horários e confirmação da aula experimental.
+              </label>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn btn-primary form-submit">
+              Enviar Inscrição
+            </button>
+
+            <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>Guarda Armada Ouroboros</strong> — Artes Marciais Europeias Históricas (HEMA)</p>
+      <p style="margin-top: 0.4rem;">Belém, Pará • © 2026 Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Menu Mobile
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('active');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Máscara simples de WhatsApp
+    const whatsappInput = document.getElementById('whatsapp');
+    whatsappInput.addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 6) {
+        v = v.replace(/^(\d{2})(\d{5})(\d{0,4})$/, '($1) $2-$3');
+      } else if (v.length > 2) {
+        v = v.replace(/^(\d{2})(\d{0,5})$/, '($1) $2');
+      } else if (v.length > 0) {
+        v = v.replace(/^(\d{0,2})$/, '($1');
+      }
+      e.target.value = v;
+    });
+
+    // Envio AJAX do Formulário para o FormSubmit (sem recarregar a página)
+    const form = document.getElementById('inscricaoForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formStatus = document.getElementById('formStatus');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando inscrição...';
+      formStatus.className = 'form-status';
+      formStatus.style.display = 'none';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json'
+          },
+          body: new FormData(form)
+        });
+
+        const data = await response.json();
+
+        if (response.ok && (data.success === 'true' || data.success === true)) {
+          formStatus.textContent = 'Inscrição recebida! Em breve entraremos em contato para confirmar o local do próximo treino.';
+          formStatus.className = 'form-status success';
+          form.reset();
+        } else {
+          throw new Error(data.message || 'Erro ao enviar.');
+        }
+      } catch (err) {
+        formStatus.textContent = 'Não foi possível enviar pelo formulário agora. Tente novamente ou nos chame no Instagram @guardaouroborosbelem.';
+        formStatus.className = 'form-status error';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enviar Inscrição';
+      }
+    });
+  </script>
+</body>
+</html>
