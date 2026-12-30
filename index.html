@@ -332,7 +332,7 @@
     /* Seções Gerais */
     section {
       padding: 4.5rem 0;
-      scroll-margin-top: 120px; /* Mesma altura da navbar para não cortar o topo */
+      scroll-margin-top: 90px; /* Mesma altura da navbar para não cortar o topo */
     }
 
     .section-alt {
@@ -1270,7 +1270,24 @@
     // Menu Mobile
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
-
+    
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+          link.addEventListener('click', (e) => {
+            const targetId = link.getAttribute('href');
+            if (targetId === '#' || targetId.length < 2) return;
+    
+            const targetSection = document.querySelector(targetId);
+            if (targetSection) {
+              e.preventDefault();
+              const bloco = window.innerWidth <= 720 ? 'start' : 'center';
+              targetSection.scrollIntoView({
+                behavior: 'smooth',
+                block: bloco
+              });
+            }
+          });
+        });
+    
     menuToggle.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('active');
       menuToggle.setAttribute('aria-expanded', isOpen);
