@@ -1192,7 +1192,8 @@
           </div>
         </div>
 
-        <!-- Formulário integrado ao Google Forms -->
+        <!-- APENAS o Google Forms (sem o formulário antigo) -->
+        <div class="form-card" style="padding: 1rem; overflow: hidden;">
           <iframe
             src="https://docs.google.com/forms/d/e/1FAIpQLSdfxXmldPjF4N_KAZBb66OAuqFFMtDg2tLJCMsCg9SZjBsLOA/viewform?embedded=true"
             width="100%"
@@ -1200,75 +1201,23 @@
             frameborder="0"
             marginheight="0"
             marginwidth="0"
-            style="border-radius: 6px; display: block; filter: invert(0.92) hue-rotate(180deg) sepia(0.25);"
+            style="border-radius: 6px; background: #fff; display: block;"
             title="Formulário de Inscrição - Guarda Armada Ouroboros">
             Carregando…
           </iframe>
-  
-            <div style="text-align: center; margin-top: 1rem;">
-              <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSdfxXmldPjF4N_KAZBb66OAuqFFMtDg2tLJCMsCg9SZjBsLOA/viewform"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary"
-                style="font-size: 0.85rem; padding: 0.6rem 1.2rem;">
-                Abrir formulário em nova aba
-              </a>
-            </div>
+
+          <div style="text-align: center; margin-top: 1rem;">
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSdfxXmldPjF4N_KAZBb66OAuqFFMtDg2tLJCMsCg9SZjBsLOA/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+              style="font-size: 0.85rem; padding: 0.6rem 1.2rem;">
+              Abrir formulário em nova aba
+            </a>
           </div>
-
-            <div class="form-group">
-              <label for="nome">Nome completo *</label>
-              <input type="text" id="nome" name="Nome" placeholder="Ex: João Silva" required />
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="email">E-mail *</label>
-                <input type="email" id="email" name="Email" placeholder="seuemail@exemplo.com" required />
-              </div>
-              <div class="form-group">
-                <label for="whatsapp">WhatsApp *</label>
-                <input type="tel" id="whatsapp" name="WhatsApp" placeholder="(91) 99999-9999" required />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="experiencia">Experiência marcial</label>
-                <select id="experiencia" name="Experiencia">
-                  <option value="Nunca pratiquei">Nunca pratiquei</option>
-                  <option value="Iniciante em artes marciais">Iniciante em artes marciais</option>
-                  <option value="Já pratiquei esgrima ou HEMA">Já pratiquei esgrima ou HEMA</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="interesse">Interesse principal</label>
-                <select id="interesse" name="Interesse">
-                  <option value="Aula experimental gratuita (Domingo 9h)">Aula experimental (Domingo 9h)</option>
-                  <option value="Treinos durante a semana (Noite 20h+)">Treinos à noite (20h+)</option>
-                  <option value="Planos e valores">Planos e valores</option>
-                  <option value="Dúvidas gerais">Dúvidas gerais</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="mensagem">Mensagem ou dúvida (opcional)</label>
-              <textarea id="mensagem" name="Mensagem" placeholder="Conte um pouco sobre seu interesse ou disponibilidade..."></textarea>
-            </div>
-
-            <div class="checkbox-group">
-              <input type="checkbox" id="aceite" required />
-              <label for="aceite">
-                Concordo em receber retorno da Guarda Armada Ouroboros por WhatsApp ou e-mail sobre horários e confirmação da aula experimental.
-              </label>
-            </div>
-
-            <button type="submit" class="btn btn-primary form-submit">
-              Enviar Inscrição
-            </button>
-          </form>
+        </div>
+          
         </div>
       </div>
     </div>
